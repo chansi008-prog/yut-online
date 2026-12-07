@@ -120,6 +120,146 @@
           ".validate": "newData.val() === now && (!data.exists() || data.val() < now - 30000)"
         }
       }
+    },
+    "hr": {
+      "lap": {
+        ".read": "auth != null && query.orderByChild === 't' && query.limitToFirst <= 100",
+        ".indexOn": [
+          "t"
+        ],
+        "$uid": {
+          ".read": "auth != null",
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.hasChildren(['n','t','at']) && newData.child('n').isString() && newData.child('n').val().length >= 1 && newData.child('n').val().length <= 12 && newData.child('t').isNumber() && newData.child('t').val() >= 20000 && newData.child('t').val() <= 600000 && (!data.exists() || newData.child('t').val() <= data.child('t').val()) && newData.child('at').val() === now"
+        }
+      },
+      "ghost": {
+        "$uid": {
+          ".read": "auth != null",
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.hasChildren(['t','p']) && newData.child('t').isNumber() && newData.child('p').isString() && newData.child('p').val().length <= 40000"
+        }
+      },
+      "rooms": {
+        "$code": {
+          ".read": "auth != null",
+          ".write": "auth != null && ((!data.exists() && newData.child('meta/host').val() === auth.uid) || (data.exists() && data.child('meta/host').val() === auth.uid) || (data.exists() && !newData.exists() && data.child('meta/created').val() < now - 86400000))",
+          ".validate": "$code.matches(/^[0-9]{4}$/)",
+          "players": {
+            "$uid": {
+              ".write": "auth != null && auth.uid === $uid && root.child('hr/rooms/'+$code+'/meta').exists()",
+              ".validate": "!newData.exists() || (newData.child('name').isString() && newData.child('name').val().length >= 1 && newData.child('name').val().length <= 12)"
+            }
+          },
+          "sig": {
+            "$uid": {
+              ".write": "auth != null && auth.uid === $uid"
+            }
+          },
+          "in": {
+            "$uid": {
+              ".write": "auth != null && auth.uid === $uid"
+            }
+          }
+        }
+      },
+      "lap2": {
+        ".read": "auth != null && query.orderByChild === 't' && query.limitToFirst <= 100",
+        ".indexOn": [
+          "t"
+        ],
+        "$uid": {
+          ".read": "auth != null",
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.hasChildren(['n','t','at']) && newData.child('n').isString() && newData.child('n').val().length >= 1 && newData.child('n').val().length <= 12 && newData.child('t').isNumber() && newData.child('t').val() >= 20000 && newData.child('t').val() <= 600000 && (!data.exists() || newData.child('t').val() <= data.child('t').val()) && newData.child('at').val() === now"
+        }
+      },
+      "ghost2": {
+        "$uid": {
+          ".read": "auth != null",
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.hasChildren(['t','p']) && newData.child('t').isNumber() && newData.child('p').isString() && newData.child('p').val().length <= 40000"
+        }
+      },
+      "lap3": {
+        ".read": "auth != null && query.orderByChild === 't' && query.limitToFirst <= 100",
+        ".indexOn": [
+          "t"
+        ],
+        "$uid": {
+          ".read": "auth != null",
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.hasChildren(['n','t','at']) && newData.child('n').isString() && newData.child('n').val().length >= 1 && newData.child('n').val().length <= 12 && newData.child('t').isNumber() && newData.child('t').val() >= 20000 && newData.child('t').val() <= 600000 && (!data.exists() || newData.child('t').val() <= data.child('t').val()) && newData.child('at').val() === now"
+        }
+      },
+      "ghost3": {
+        "$uid": {
+          ".read": "auth != null",
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.hasChildren(['t','p']) && newData.child('t').isNumber() && newData.child('p').isString() && newData.child('p').val().length <= 40000"
+        }
+      },
+      "lap4": {
+        ".read": "auth != null && query.orderByChild === 't' && query.limitToFirst <= 100",
+        ".indexOn": [
+          "t"
+        ],
+        "$uid": {
+          ".read": "auth != null",
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.hasChildren(['n','t','at']) && newData.child('n').isString() && newData.child('n').val().length >= 1 && newData.child('n').val().length <= 12 && newData.child('t').isNumber() && newData.child('t').val() >= 20000 && newData.child('t').val() <= 600000 && (!data.exists() || newData.child('t').val() <= data.child('t').val()) && newData.child('at').val() === now"
+        }
+      },
+      "ghost4": {
+        "$uid": {
+          ".read": "auth != null",
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.hasChildren(['t','p']) && newData.child('t').isNumber() && newData.child('p').isString() && newData.child('p').val().length <= 40000"
+        }
+      },
+      "lap5": {
+        ".read": "auth != null && query.orderByChild === 't' && query.limitToFirst <= 100",
+        ".indexOn": [
+          "t"
+        ],
+        "$uid": {
+          ".read": "auth != null",
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.hasChildren(['n','t','at']) && newData.child('n').isString() && newData.child('n').val().length >= 1 && newData.child('n').val().length <= 12 && newData.child('t').isNumber() && newData.child('t').val() >= 20000 && newData.child('t').val() <= 600000 && (!data.exists() || newData.child('t').val() <= data.child('t').val()) && newData.child('at').val() === now"
+        }
+      },
+      "ghost5": {
+        "$uid": {
+          ".read": "auth != null",
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.hasChildren(['t','p']) && newData.child('t').isNumber() && newData.child('p').isString() && newData.child('p').val().length <= 40000"
+        }
+      },
+      "lap6": {
+        ".read": "auth != null && query.orderByChild === 't' && query.limitToFirst <= 100",
+        ".indexOn": [
+          "t"
+        ],
+        "$uid": {
+          ".read": "auth != null",
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.hasChildren(['n','t','at']) && newData.child('n').isString() && newData.child('n').val().length >= 1 && newData.child('n').val().length <= 12 && newData.child('t').isNumber() && newData.child('t').val() >= 20000 && newData.child('t').val() <= 600000 && (!data.exists() || newData.child('t').val() <= data.child('t').val()) && newData.child('at').val() === now"
+        }
+      },
+      "ghost6": {
+        "$uid": {
+          ".read": "auth != null",
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.hasChildren(['t','p']) && newData.child('t').isNumber() && newData.child('p').isString() && newData.child('p').val().length <= 40000"
+        }
+      }
+    },
+    "teamgt": {
+      "$code": {
+        ".read": "auth != null",
+        ".write": "auth != null",
+        ".validate": "$code.matches(/^[0-9]{6}$/)"
+      }
     }
   }
 }
