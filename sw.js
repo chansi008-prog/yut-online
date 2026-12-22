@@ -6,7 +6,7 @@ self.addEventListener("install", e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE.map(u => new Request(u, { cache: "reload" })))).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", e => {
-  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith("yutol-v") && k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 // 앱 파일: 인터넷이 되면 새 파일을 먼저(온라인 게임은 모두 같은 버전이어야 하니까), 안 되면 저장본
 self.addEventListener("fetch", e => {
